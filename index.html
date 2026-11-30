@@ -280,19 +280,24 @@
       <div class="projects">
         <article class="project" id="snatch">
           <div class="project-copy">
-            <span class="project-index">개인 프로젝트 · 2026.11</span>
+            <span class="project-index">개인 프로젝트 · 2026.09–11</span>
             <h3>측면 스내치 영상의 원판 궤적·자세 분석</h3>
             <p class="project-lead">원판이 무릎을 지난 뒤 얼마나 빨라지는지, 측면 MP4 한 편으로 확인하는 영상 분석 API</p>
             <p class="role"><strong>단독 구현</strong> · 원판·관절 라벨 검수, 모델 비교, 구간 계산, FastAPI와 GPU Docker 배포 검증</p>
             <div class="project-links">
-              <a class="text-link" href="https://app.notion.com/p/424d4c439bd68026b4ecf85b27d47636" target="_blank" rel="noreferrer">실제 궤적·관절 오버레이 보기 ↗</a>
-              <a class="text-link" href="https://github.com/scv0413/wl-cv" target="_blank" rel="noreferrer">코드·실행 방법 ↗</a>
-              <a class="text-link" href="https://github.com/scv0413/wl-cv/blob/main/docs/results/plate_holdout/scored_samples.csv" target="_blank" rel="noreferrer">35장 공개 채점표 ↗</a>
+              <a class="text-link" href="https://app.notion.com/p/424d4c439bd68026b4ecf85b27d47636" target="_blank" rel="noreferrer">상세 기록 보기 ↗</a>
+              <a class="text-link" href="https://github.com/scv0413/wl-cv" target="_blank" rel="noreferrer">GitHub ↗</a>
             </div>
           </div>
+          <figure class="project-visual">
+            <a href="images/snatch-motion.webp" target="_blank" rel="noreferrer" aria-label="원판 궤적과 관절 오버레이 원본 크기로 열기">
+              <img src="images/snatch-motion.webp" width="2300" height="1564" loading="lazy" alt="준비, 바 접촉, 캐치 장면의 원판 검출 박스와 중심 궤적. 캐치 직후에는 가까운 쪽 어깨·골반·무릎·발목의 예측점을 표시했다.">
+            </a>
+            <figcaption class="evidence-note">주황 박스는 원판, 초록 선은 원판 중심의 이동 경로, 보라색 점은 가까운 쪽 관절의 예측 위치입니다. 이미지를 누르면 확대됩니다.</figcaption>
+          </figure>
           <div class="snatch-demo">
             <table>
-              <caption>한 시도의 구간 평균 수직속도</caption>
+              <caption>별도 검증 영상 한 편의 구간 평균 수직속도</caption>
               <thead><tr><th scope="col">시점 선택</th><th scope="col">이륙 → 무릎 통과</th><th scope="col">무릎 통과 → 첫 최고점</th><th scope="col">뒤/앞</th></tr></thead>
               <tbody>
                 <tr><th scope="row">자동</th><td>469.20 px/s</td><td>634.86 px/s</td><td><strong>1.35배</strong></td></tr>
@@ -302,7 +307,7 @@
             <p class="evidence-note">같은 원판 궤적에서 이륙과 무릎 통과 프레임만 수정한 결과. 저장된 좌표로 즉시 재계산하며, 첫 최고점을 확인하기 전에 궤적이 끊기면 후반 속도 산출 보류.</p>
           </div>
           <div class="paar" aria-label="스내치 영상 분석의 모델 선택과 검증">
-            <div class="step"><b>원판 검출</b><p>랙 뒤에서 원판을 연속으로 놓치는 장면을 FiftyOne으로 검수. 주 모델의 궤적이 비었을 때만 CutMix 보조 모델 결과를 채택해 한 가림 시도에서 <mark>8프레임 복구</mark>. MPS에서 같은 영상의 오버레이 저장까지 2.25초 증가. 원판 모델 선택에서 제외한 선수 3명의 7편에서 <mark>원판이 보이는 35장 중 34장 정탐</mark>.</p></div>
+            <div class="step"><b>원판 검출</b><p>랙 뒤에서 원판을 연속으로 놓치는 장면을 FiftyOne으로 검수. 주 모델의 궤적이 비었을 때만 CutMix 보조 모델 결과를 채택해 한 가림 시도에서 <mark>8프레임 복구</mark>. MPS에서 같은 영상의 오버레이 저장까지 2.25초 증가. 원판 모델 선택에서 제외한 선수 3명의 7편에서 <mark>원판이 보이는 35장 중 34장 정탐</mark>. <a class="text-link" href="https://github.com/scv0413/wl-cv/blob/main/docs/results/plate_holdout/scored_samples.csv" target="_blank" rel="noreferrer">35장 공개 채점표 ↗</a></p></div>
             <div class="step"><b>자세 추정</b><p>카메라에 가까운 무릎 높이와 원판 중심으로 무릎 통과 시점 제안. 두 모델이 모두 제안한 검증 5편에서 수동 시점과의 평균 절대차는 <mark>원본 YOLO26n-pose 1.60프레임, 파인튜닝 2.20프레임</mark>. 원본 모델 채택. 옷에 가려 추정한 골반은 해부학적 각도 정확도 평가에서 제외.</p></div>
             <div class="step"><b>배포</b><p>FastAPI로 오버레이 영상과 프레임별 CSV 생성. ONNX 입출력을 Netron에서 확인하고 RTX 3090의 TensorRT FP16 컨테이너에서 합성 MP4로 검증. 최종 지표에 쓰이지 않는 모델 호출을 빼자 24프레임 영상의 요청부터 저장까지 평균 <mark>1.268 → 0.990초(21.9% 단축)</mark>. 예열 후 100쌍에서 변경 전후 오버레이와 CSV가 각각 바이트 단위로 일치.</p></div>
           </div>
