@@ -180,7 +180,7 @@
       .section-head p { justify-self: start; }
     }
     @media (max-width: 680px) {
-      body { font-size: 15px; word-break: normal; }
+      body { font-size: 15px; }
       .nav-links a:not(:last-child) { display: none; }
       nav { min-height: 62px; }
       .hero { padding-top: 1.5rem; gap: 1rem; }
@@ -189,8 +189,9 @@
       .proof { padding: .8rem .6rem; }
       .proof span { font-size: .78rem; }
       .section-head { padding-top: 2.5rem; gap: 1rem; }
-      .step { grid-template-columns: 76px minmax(0, 1fr); gap: .7rem; padding: .9rem 0; }
-      .step h4 { font-size: .9rem; }
+      .step { grid-template-columns: minmax(0, 1fr); gap: .5rem; padding: 1rem 0; }
+      .step h4 { display: flex; align-items: baseline; gap: .45rem; font-size: .9rem; }
+      .step h4 span { margin: 0; }
       .step p, .project-lead { font-size: 1.0625rem; }
       .metrics { gap: .6rem; }
       .metric strong { font-size: 1.18rem; }
@@ -278,7 +279,9 @@
 <div class="step"><h4>Analyze<span lang="ko">분석</span></h4>
 <div><p><strong>원판 후보</strong> · FiftyOne에서 수동 박스와 예측을 겹쳐 확인. 원판과 잘 겹쳐도(IoU 0.908) 신뢰도 0.141로 기준 0.25를 통과하지 못한 사례 발견.</p><p><strong>좌표와 속도</strong> · 한 장면에서 모델 중심이 수동 허브보다 약 51px 아래에 위치. 직전 한 프레임의 상승량은 21.10px 작게, 직후에는 18.05px 크게 계산됨.</p></div>
 </div>
-<div class="step"><h4>Action<span lang="ko">실행</span></h4><p>원판을 직접 라벨링해 YOLO26n을 학습하고 선수별로 학습·검증 영상을 분리. 직전 원판의 움직임과 가까운 저신뢰 후보를 연결하고, 주 모델 좌표가 비면 CutMix 보조 모델의 추적 결과를 채택. 화면 경계에 붙은 납작한 박스는 기존 궤적에 이어질 때만 허용. <a class="text-link" href="https://github.com/scv0413/wl-cv/blob/main/docs/plate_edge_continuity.md">경계 필터 비교</a></p><p><strong>수행자 선택</strong> · 고정 측면 영상에서 사람이 여럿 검출되면 박스 크기와 직전 프레임의 위치로 카메라에 가까운 수행자를 골랐습니다. 구분하기 어려운 장면에서는 자세 판독을 보류했습니다.</p></div>
+<div class="step"><h4>Action<span lang="ko">실행</span></h4>
+<div><p>원판을 직접 라벨링해 YOLO26n을 학습하고 선수별로 학습·검증 영상을 분리. 직전 원판의 움직임과 가까운 저신뢰 후보를 연결하고, 주 모델 좌표가 비면 CutMix 보조 모델의 추적 결과를 채택. 화면 경계에 붙은 납작한 박스는 기존 궤적에 이어질 때만 허용. <a class="text-link" href="https://github.com/scv0413/wl-cv/blob/main/docs/plate_edge_continuity.md">경계 필터 비교</a></p><p><strong>수행자 선택</strong> · 고정 측면 영상에서 사람이 여럿 검출되면 박스 크기와 직전 프레임의 위치로 카메라에 가까운 수행자를 골랐습니다. 구분하기 어려운 장면에서는 자세 판독을 보류했습니다.</p></div>
+</div>
 <div class="step"><h4>Result<span lang="ko">결과</span></h4>
 <div><p><strong>검출</strong> · 검증 6명의 동작 중 미탐 13장 → 5장. 랙에 가린 한 시도에서 8장 복구. 원판 모델 선택에서 제외한 3명·7편의 수동 박스는 <mark>34/35장 정탐</mark>. <a class="text-link" href="https://github.com/scv0413/wl-cv/blob/main/docs/plate_holdout.md">선수별 채점표</a></p><p><strong>수행자 선택</strong> · 검증 선수 6명의 영상에서 사람 후보가 여러 개인 동작 중 11장을 수동 박스와 대조했습니다. 선택한 수행자 박스는 <mark>11장 모두 IoU 0.50 이상</mark>이었습니다. 같은 사람의 상체와 전신이 따로 검출된 장면도 포함합니다. <a class="text-link" href="https://github.com/scv0413/wl-cv/blob/main/docs/performer_continuity.md">수행자 선택 검증 기록</a></p><p><strong>자세 추정</strong> · 두 모델 모두 무릎 통과를 제안한 5편에서 수동 판독과의 평균 절대차는 원본 1.60프레임, 파인튜닝 2.20프레임. 구간 판정에는 원본 YOLO26n-pose 유지.</p>
 <p><strong>측정</strong> · 같은 7편에서 뒤/앞 속도 비율은 자동 시점으로 <mark>4편</mark>, 수동 시점으로 5편 산출. 이 영상들은 자동 시점 규칙 개발 중에도 확인한 자료. 첫 최고점까지 궤적이 확인되지 않으면 후반 속도와 비율은 보류.</p>
