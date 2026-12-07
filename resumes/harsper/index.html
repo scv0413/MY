@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+
+<html lang="ko">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="임경수의 하스퍼 지원 포트폴리오. OpenCV 영상 처리, 데이터 품질 검사, 원판의 연속 오탐과 가림 검증, FastAPI·TensorRT 실행 사례." name="description"/>
+<meta content="#0b2430" name="theme-color"/>
+<title>임경수 · 하스퍼 컴퓨터 비전 포트폴리오</title>
+<link href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b2430'/%3E%3Cpath d='M17 43V21h7v22zm11 0V21h8c8 0 13 4 13 11s-5 11-13 11zm7-6h2c3 0 5-2 5-5s-2-5-5-5h-2z' fill='%2379d7c4'/%3E%3C/svg%3E" rel="icon" type="image/svg+xml"/>
+<style>
+    :root {
+      --ink: #0b2430;
+      --ink-2: #23424c;
+      --paper: #f7fbfa;
+      --surface: #ffffff;
+      --mint: #79d7c4;
+      --mint-soft: #dff5ef;
+      --sun: #ffcf66;
+      --coral: #ff8066;
+      --line: #cfe0dc;
+      --muted: #5f747b;
+      --shadow: 0 22px 60px rgba(11, 36, 48, .10);
+      --radius: 26px;
+      --max: 1180px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 7% 2%, rgba(121, 215, 196, .22), transparent 26rem),
+        radial-gradient(circle at 94% 12%, rgba(255, 207, 102, .18), transparent 23rem),
+        var(--paper);
+      font-family: Pretendard, "Noto Sans KR", "Apple SD Gothic Neo", system-ui, -apple-system, sans-serif;
+      font-size: 16px;
+      line-height: 1.72;
+      word-break: keep-all;
+    }
+    a { color: inherit; }
+    img { display: block; max-width: 100%; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    ::selection { background: var(--sun); color: var(--ink); }
+
+    .skip {
+      position: fixed; top: .7rem; left: .7rem; z-index: 100;
+      transform: translateY(-160%); padding: .75rem 1rem; border-radius: 999px;
+      background: var(--ink); color: white; text-decoration: none;
+    }
+    .skip:focus { transform: translateY(0); }
+
+    .nav-wrap {
+      position: sticky; top: 0; z-index: 50;
+      border-bottom: 1px solid rgba(207, 224, 220, .9);
+      background: rgba(247, 251, 250, .88);
+      backdrop-filter: blur(18px);
+    }
+    nav {
+      width: min(calc(100% - 2rem), var(--max)); margin: auto;
+      min-height: 68px; display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+    }
+    .brand { display: flex; align-items: center; gap: .75rem; text-decoration: none; font-weight: 900; letter-spacing: -.02em; }
+    .brand-mark {
+      width: 34px; height: 34px; border-radius: 11px; display: grid; place-items: center;
+      background: var(--ink); color: var(--mint); font-size: .85rem;
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,.08);
+    }
+    .nav-links { display: flex; align-items: center; gap: .3rem; }
+    .nav-links a { padding: .55rem .8rem; border-radius: 999px; text-decoration: none; color: var(--ink-2); font-size: .92rem; font-weight: 750; }
+    .nav-links a:hover, .nav-links a:focus-visible { background: var(--mint-soft); outline: none; }
+
+    main { overflow: clip; }
+    .shell { width: min(calc(100% - 2rem), var(--max)); margin-inline: auto; }
+    .hero {
+      padding: clamp(2rem, 5vw, 4rem) 0;
+      display: grid; grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr);
+      grid-template-areas: "title result" "details result"; align-content: center;
+      gap: 1rem clamp(1.5rem, 4vw, 4rem);
+    }
+    .hero-title { grid-area: title; align-self: end; }
+    .hero-details { grid-area: details; align-self: start; }
+    .hero .project-visual { grid-area: result; align-self: center; }
+    .eyebrow { margin: 0 0 1rem; display: flex; align-items: center; gap: .7rem; color: var(--ink-2); font-weight: 850; letter-spacing: .05em; text-transform: uppercase; font-size: .78rem; }
+    .eyebrow::before { content: ""; width: 42px; height: 4px; border-radius: 4px; background: var(--coral); }
+    h1 { margin: 0; max-width: 850px; font-size: clamp(2rem, 4vw, 3.2rem); line-height: 1.22; letter-spacing: -.055em; }
+    h1 .accent { color: #147b74; }
+    .hero-copy { margin: 0; max-width: 650px; color: var(--ink-2); font-size: 1rem; line-height: 1.8; }
+    .hero-actions { margin-top: 2rem; display: flex; flex-wrap: wrap; gap: .8rem; }
+    .button { display: inline-flex; align-items: center; justify-content: center; gap: .55rem; min-height: 48px; padding: .75rem 1.15rem; border: 1px solid var(--ink); border-radius: 999px; text-decoration: none; font-weight: 850; }
+    .button.primary { background: var(--ink); color: white; box-shadow: 0 10px 24px rgba(11,36,48,.18); }
+    .button:hover { transform: translateY(-2px); }
+
+
+    .proof-strip { border-block: 1px solid var(--line); background: var(--ink); color: white; }
+    .proof-grid { display: grid; grid-template-columns: repeat(4, 1fr); }
+    .proof { padding: 1rem clamp(1rem, 3vw, 2rem); border-right: 1px solid rgba(255,255,255,.14); }
+    .proof:last-child { border-right: 0; }
+    .proof strong { display: block; color: var(--mint); font-size: clamp(1.4rem, 2.5vw, 1.8rem); letter-spacing: -.04em; }
+    .proof span { font-size: .86rem; color: rgba(255,255,255,.72); }
+
+    section { scroll-margin-top: 86px; }
+    .section-head { padding: clamp(2.5rem, 5vw, 4rem) 0 1.8rem; display: grid; grid-template-columns: .7fr 1.3fr; gap: 2rem; align-items: end; }
+    .section-kicker { color: #147b74; font-size: .78rem; font-weight: 900; letter-spacing: .1em; text-transform: uppercase; }
+    h2 { margin: .35rem 0 0; font-size: clamp(1.7rem, 3vw, 2.4rem); line-height: 1.25; letter-spacing: -.045em; }
+    .section-head p { margin: 0; color: var(--muted); font-size: 1.02rem; max-width: 650px; justify-self: end; }
+
+    #about .section-head { grid-template-columns: 1fr; gap: 1.2rem; }
+    #about .section-head p { justify-self: start; max-width: 880px; }
+    .career-link { display: grid; grid-template-columns: 1fr; gap: 1rem; margin-bottom: 1rem; }
+    .career-card { padding: 1.55rem; border: 1px solid var(--line); border-radius: 22px; background: rgba(255,255,255,.78); }
+    .career-card strong { display: block; margin-bottom: .25rem; font-size: 1.1rem; }
+    .career-card p { margin: 0; color: var(--muted); }
+    .career-card p + p { margin-top: .65rem; }
+
+    .projects { display: grid; gap: clamp(3rem, 6vw, 5rem); padding-bottom: 5rem; }
+    .project { position: relative; border-top: 2px solid var(--ink); padding-top: 1.5rem; scroll-margin-top: 86px; }
+    .project-hero { display: block; }
+    .project-copy { padding: 0 0 1.5rem; }
+    .project-index { display: inline-flex; align-items: center; gap: .55rem; color: #147b74; font-weight: 900; font-size: .78rem; letter-spacing: .09em; text-transform: uppercase; }
+    .project-index::before { content: ""; width: 26px; height: 3px; border-radius: 3px; background: var(--coral); }
+    h3 { margin: .65rem 0 .6rem; font-size: clamp(1.5rem, 2.5vw, 2rem); line-height: 1.35; letter-spacing: -.035em; }
+    #hemily h3 { word-break: keep-all; text-wrap: balance; }
+    .project-lead { margin: 0; color: var(--ink-2); font-size: 1.125rem; }
+    .role { margin: .8rem 0 0; color: var(--ink-2); font-size: 1rem; }
+    .role strong { color: #11665e; }
+    .metrics { margin: 1.2rem 0 0; display: flex; flex-wrap: wrap; gap: .75rem; }
+    .metric { padding: .85rem 1.1rem; border: 1px solid var(--line); border-radius: 14px; background: var(--mint-soft); }
+    .metric strong { display: block; color: #11665e; font-size: 1.35rem; line-height: 1.35; }
+    .metric span { color: var(--muted); font-size: .85rem; }
+    .stack { margin: 1rem 0 0; display: flex; flex-wrap: wrap; gap: .15rem .6rem; color: var(--muted); font-size: .9rem; }
+    .stack span:not(:last-child)::after { content: " /"; margin-left: .6rem; color: #849a98; }
+    .project-links { margin-top: .9rem; display: flex; flex-wrap: wrap; gap: 1.3rem; }
+    .text-link { font-weight: 900; text-underline-offset: 4px; text-decoration-thickness: 2px; }
+    .text-link:hover { color: #147b74; }
+
+    .snatch-demo { background: var(--mint-soft); border-radius: 16px; padding: clamp(.9rem, 2.5vw, 1.7rem); }
+    .snatch-demo table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+    .snatch-demo caption { text-align: left; font-weight: 800; font-size: 1.1rem; margin-bottom: .75rem; }
+    .snatch-demo th, .snatch-demo td { padding: .55rem .25rem; border-bottom: 1px solid var(--line); text-align: right; }
+    .snatch-demo th:first-child { text-align: left; }
+    .snatch-demo thead { font-size: .85rem; color: var(--ink-2); }
+    .snatch-demo tbody td { white-space: nowrap; }
+    .snatch-demo .evidence-note { color: var(--ink-2); }
+    @media (max-width: 500px) {
+      .snatch-demo th, .snatch-demo td { font-size: .78rem; }
+    }
+
+    .project-visual { margin: 0; padding: clamp(.5rem, 1.5vw, 1rem); border: 1px solid var(--line); border-radius: 16px; background: #fff; }
+    .project-visual img { width: 100%; height: auto; max-height: 680px; object-fit: contain; }
+    .evidence-note { margin: .75rem 0 0; color: var(--muted); font-size: .88rem; line-height: 1.65; }
+
+    .paar { margin-top: 1.5rem; }
+    .step { display: grid; grid-template-columns: 112px minmax(0, 1fr); align-items: baseline; gap: 1.5rem; padding: 1rem 0; border-bottom: 1px solid var(--line); }
+    .step h4 { margin: 0; color: #11665e; font-size: 1rem; line-height: 1.35; }
+    .step h4 span { display: block; margin-top: .15rem; font-size: .82rem; font-weight: 500; }
+    .step p + p { margin-top: .55rem; }
+    .step > .snatch-demo { grid-column: 1 / -1; min-width: 0; }
+    .step p { margin: 0; color: var(--ink-2); font-size: 1.125rem; line-height: 1.75; overflow-wrap: anywhere; }
+    mark { color: var(--ink); background: #dff5ef; padding: .08em 0; border-radius: 3px; font-weight: 750; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+    .step:nth-child(4) mark { background: #ffecb8; }
+
+    .contact { margin-bottom: 2rem; padding: clamp(2rem, 6vw, 5rem); border-radius: 32px; background: var(--ink); color: white; position: relative; overflow: hidden; }
+    .contact::before { content: ""; position: absolute; width: 280px; aspect-ratio: 1; right: -90px; top: -110px; border-radius: 50%; background: var(--mint); opacity: .18; }
+    .contact .section-kicker { color: var(--mint); }
+    .contact-grid { display: grid; grid-template-columns: 1.2fr .8fr; gap: 3rem; align-items: end; }
+    .contact h2 { max-width: 760px; }
+    .contact p { max-width: 700px; color: rgba(255,255,255,.72); }
+    .contact-list { display: grid; gap: .75rem; }
+    .contact-list a { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .85rem 0; border-bottom: 1px solid rgba(255,255,255,.18); text-decoration: none; font-weight: 850; }
+    .contact-list a::after { content: "↗"; color: var(--sun); }
+    footer { padding: 1.2rem 0 2.5rem; color: var(--muted); font-size: .85rem; text-align: center; }
+
+    @media (max-width: 960px) {
+      .hero { grid-template-columns: 1fr; grid-template-areas: "title" "result" "details"; }
+      .proof-grid { grid-template-columns: repeat(2, 1fr); }
+      .proof:nth-child(2) { border-right: 0; }
+      .proof:nth-child(-n+2) { border-bottom: 1px solid rgba(255,255,255,.14); }
+      .section-head, .contact-grid { grid-template-columns: 1fr; }
+      .section-head p { justify-self: start; }
+    }
+    @media (max-width: 680px) {
+      body { font-size: 15px; }
+      .nav-links a:not(:last-child) { display: none; }
+      nav { min-height: 62px; }
+      .hero { padding-top: 1.5rem; gap: 1rem; }
+      h1 { font-size: clamp(1.9rem, 7.5vw, 2.6rem); }
+      .career-link { grid-template-columns: 1fr; }
+      .proof { padding: .8rem .6rem; }
+      .proof span { font-size: .78rem; }
+      .section-head { padding-top: 2.5rem; gap: 1rem; }
+      .step { grid-template-columns: minmax(0, 1fr); gap: .5rem; padding: 1rem 0; }
+      .step h4 { display: flex; align-items: baseline; gap: .45rem; font-size: .9rem; }
+      .step h4 span { margin: 0; }
+      .step p, .project-lead { font-size: 1.0625rem; }
+      .metrics { gap: .6rem; }
+      .metric strong { font-size: 1.18rem; }
+      .contact { border-radius: 22px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .button:hover { transform: none; }
+    }
+    @media print {
+      .nav-wrap, .hero-actions, .project-links { display: none !important; }
+      body { background: white; color: black; }
+      .hero { min-height: auto; padding: 2rem 0; }
+      .project { break-inside: auto; margin-bottom: 1rem; }
+      .step, .project-visual { break-inside: avoid; }
+      .contact { background: #10242d !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+
+    .hero h1 { word-break:keep-all; } #badminton .role { margin-bottom:1rem; }    .review-gallery { margin: 2rem 0; }
+    .review-gallery h4 { margin: 0 0 .8rem; font-size: 1.18rem; }
+    .review-shots { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: clamp(.9rem,2vw,1.65rem); }
+    .review-shots figure { margin: 0; min-width: 0; }
+    .review-shots figure > a { display: grid; grid-template: minmax(0,1fr) / minmax(0,1fr); place-items: center; background: #f4f6f4; aspect-ratio: 1.7; border: 1px solid var(--line); overflow: hidden; border-radius: 8px; }
+    .review-shots img { display: block; width: 100%; height: 100%; object-fit: contain; }
+    .review-shots figcaption { margin-top: .55rem; color: var(--ink-2); font-size: .93rem; line-height: 1.55; }
+    .review-shots figcaption strong { display: block; margin-bottom: .2rem; }
+    @media (max-width: 740px) { .review-shots { grid-template-columns: 1fr; gap: 1.4rem; } }
+
+.case-chart{margin:12px 0 26px;padding:18px;background:#eef6f5;border-radius:12px;color:#12303a}.case-chart div{display:grid;grid-template-columns:minmax(92px,1fr) minmax(60px,2fr) 64px;gap:12px;align-items:center;margin-top:8px}.case-chart meter{width:100%;height:16px}.case-chart b{text-align:right}.case-chart p{margin:10px 0 0;font-size:.88rem}.case-chart figcaption{margin-bottom:12px}
+</style>
+<meta content="noindex,follow" name="robots"/></head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="nav-wrap">
+<nav aria-label="주요 탐색">
+<a aria-label="하스퍼 지원 포트폴리오 처음으로" class="brand" href="#top">
+<span aria-hidden="true" class="brand-mark">CV</span>
+<span>임경수 · AI 엔지니어</span>
+</a>
+<div class="nav-links"><a href="#projects">구현·검증</a>
+<a href="#about">경력</a>
+<a href="#contact">연락처</a>
+</div>
+</nav>
+</header>
+<main id="main">
+<section aria-labelledby="hero-title" class="shell hero" id="top">
+<div class="hero-title">
+<p class="eyebrow">하스퍼 · 머신비전·AI 소프트웨어 개발자 지원</p>
+<h1 id="hero-title">천장을 원판으로 잡은 검출기,<br/>어떤 박스를 걸러야 할까?</h1>
+</div>
+<figure class="project-visual">
+<a aria-label="원판 궤적과 관절 오버레이 원본 크기로 열기" href="../../images/snatch-motion.webp" rel="noreferrer" target="_blank">
+<img alt="준비, 바 접촉, 캐치 장면의 원판 검출 박스와 중심 궤적. 캐치 직후에는 가까운 쪽 어깨·골반·무릎·발목의 예측점을 표시했다." fetchpriority="high" height="1564" src="../../images/snatch-motion.webp" width="2300"/>
+</a>
+<figcaption class="evidence-note">주황색은 원판 검출 박스, 초록색은 원판 중심의 궤적, 보라색은 관절 예측점입니다.</figcaption>
+</figure>
+<div class="hero-details">
+<p class="hero-copy">스포츠 영상에서 원판을 추적하는 프로그램을 만들었습니다. 천장 오탐을 없애자 화면 끝의 실제 원판도 사라졌습니다. 아래는 두 장면을 다시 보고 검출 규칙을 고친 과정입니다.</p>
+<div class="hero-actions"><a class="button primary" href="#snatch-review">실제 검수 화면 보기</a><a class="button" href="https://github.com/scv0413/wl-cv">GitHub 코드 보기</a></div>
+</div>
+</section>
+<aside aria-label="대표 경험과 성과" class="proof-strip">
+<div class="shell proof-grid">
+<div class="proof"><strong>84→0장</strong><span>원판 없는 영상 1편·94프레임에서 규칙 변경 전후 오탐</span></div>
+<div class="proof"><strong>2장 유지</strong><span>일괄 필터가 지웠던 화면 끝의 실제 원판</span></div>
+<div class="proof"><strong>34/35장</strong><span>모델 선택에서 제외한 선수 3명·7편의 수동 판독 프레임</span></div>
+<div class="proof"><strong>21.9% 단축</strong><span>같은 RTX 3090·합성 MP4에서 모델 호출 1개 제거</span></div>
+</div>
+</aside>
+<section aria-labelledby="projects-title" class="shell" id="projects">
+<header class="section-head"><div><span class="section-kicker">Selected Work</span><h2 id="projects-title">컴퓨터 비전 프로젝트</h2></div></header>
+<div class="projects">
+<article class="project" id="snatch">
+<div class="project-copy"><span class="project-index">개인 프로젝트 · 2026.09–11</span><h3>천장 오탐을 줄이면서 화면 끝의 실제 원판을 살린 방법</h3>
+<p class="role">단독 구현 · Python·OpenCV 프레임 처리와 오버레이, 박스 라벨링 도구, YOLO26n 학습·추적, FastAPI·Docker 검증</p></div>
+<figure class="case-chart"><figcaption><strong>원판 없는 영상 1편 · 오탐이 남은 프레임 수</strong></figcaption>
+<div><span>모델 직접 검출</span><meter max="94" min="0" value="75">75</meter><b>75 / 94</b></div>
+<div><span>시간 연결 적용</span><meter max="94" min="0" value="84">84</meter><b>84 / 94</b></div>
+<div><span>경계 규칙 적용</span><meter max="94" min="0" value="0">0</meter><b>0 / 94</b></div>
+<p>같은 영상을 처음부터 재처리한 결과. 다른 영상에서 화면 끝에 일부만 보이던 원판 두 장도 함께 대조.</p></figure><div class="paar">
+<div class="step"><h4>Problem<span>문제</span></h4><p>랙이 원판을 가리면 박스가 사라졌습니다. 반대로 원판이 없는 영상에서는 천장 가장자리를 원판으로 잡아 궤적이 이어졌습니다.</p></div>
+<div class="step"><h4>Analyze<span>분석</span></h4><p>FiftyOne에서 수동 박스와 예측을 겹쳐 가림으로 놓친 원판을 확인했습니다. 천장 오탐은 화면 경계에 붙은 납작한 모양이었지만, 실제 원판이 화면 밖으로 나갈 때에도 비슷한 박스가 생겼습니다.</p></div>
+<div class="step"><h4>Action<span>실행</span></h4><p>선수별로 학습·검증 영상을 나눠 YOLO26n을 학습했습니다. 직전 궤적 가까이에 저신뢰 후보가 있으면 연결하고 주 모델이 놓친 경우에는 CutMix 보조 모델의 추적 결과를 사용했습니다. 경계의 납작한 박스는 직전 궤적과 이어질 때만 살렸습니다.</p></div>
+<div class="step"><h4>Result<span>결과</span></h4><div><p><strong>원본 영상.</strong> 규칙을 설계한 원판 없는 영상 한 편(94프레임)에서 오탐이 84장→0장으로 줄었고, 다른 영상에서 잘린 실제 원판 2장도 유지했습니다. 모델 선택에 쓰지 않은 선수 3명·7편에서 직접 판독한 35장 중 <mark>34장 정탐</mark>. <a class="text-link" href="https://github.com/scv0413/wl-cv/blob/main/docs/plate_holdout.md">검출 채점표</a></p>
+<p><strong>ONNX 변환.</strong> 같은 M2 CPU와 검증 6명의 687프레임에서 PyTorch와 ONNX Runtime의 직접 검출·시간 연결·출력 없음 판정이 모두 일치했습니다. 원판 모델의 프레임당 추론 중앙값은 <mark>28.60→18.81 ms</mark>였습니다. 영상 디코딩과 전후처리를 제외한 시간입니다. <a class="text-link" href="https://github.com/scv0413/wl-cv/blob/main/docs/onnx_plate_parity.md">좌표·지연 비교</a></p>
+<p><strong>GPU 배포.</strong> FastAPI에서 받은 MP4를 TensorRT FP16으로 처리해 오버레이와 CSV를 저장했습니다. 최종 수치에 쓰이지 않는 모델 호출을 빼고 같은 RTX 3090·24프레임 합성 MP4로 100쌍을 비교했습니다. 요청부터 저장까지 평균 <mark>1.268→0.990초</mark>, 100쌍 모두 출력 영상·CSV 일치. <a class="text-link" href="https://github.com/scv0413/wl-cv/blob/main/docs/gpu_fastapi.md">GPU 실측 기록</a></p></div></div>
+<div class="step"><h4>Learn<span>배운 점</span></h4><p>처음 만든 필터는 천장 오탐을 지웠지만 실제 원판 두 장도 지웠습니다. 이후에는 오류를 재현한 영상과 꼭 살려야 할 장면을 짝지어 규칙을 검증했습니다. 실행 환경을 바꿀 때도 먼저 같은 입력의 출력이 유지되는지 확인한 뒤 속도를 쟀습니다. <a class="text-link" href="https://github.com/scv0413/wl-cv/blob/main/docs/experiment-evidence.md">참고 문헌과 실험 기록</a></p></div>
+</div>
+<section aria-labelledby="snatch-review-title" class="review-gallery" id="snatch-review">
+<h4 id="snatch-review-title">데이터와 모델을 직접 검수한 화면</h4>
+<div class="review-shots">
+<figure>
+<a aria-label="입력 검사 · 마지막 라벨까지 읽히는가 · 화면 확대" href="../../images/snatch-input-review.webp" rel="noreferrer" target="_blank"><img alt="라벨 영상 14편의 확장자·헤더 브랜드·코덱과 마지막 라벨 프레임 읽기 결과표" height="756" loading="lazy" src="../../images/snatch-input-review.webp" width="1125"/></a>
+<figcaption><strong>입력 검사 · 마지막 라벨까지 읽히는가</strong>모두 MP4였지만 헤더는 qt 13편·isom 1편, 코덱은 HEVC 10편·H.264 4편. 14편 모두 마지막 라벨 프레임까지 순서대로 디코딩해 원본을 그대로 사용.</figcaption>
+</figure>
+<figure>
+<a aria-label="FiftyOne · 박스가 있는데 왜 미탐인가 · 화면 확대" href="../../images/snatch-fiftyone-review.webp" rel="noreferrer" target="_blank"><img alt="FiftyOne 원판 확대 화면. manual_box와 model_box가 겹치며 신뢰도 0.141, IoU 0.908로 표시" height="953" loading="lazy" src="../../images/snatch-fiftyone-review.webp" width="1486"/></a>
+<figcaption><strong>FiftyOne · 박스가 있는데 왜 미탐인가</strong>수동 박스와 IoU 0.908인 후보의 신뢰도가 0.141. 같은 검증 39장에서 기준을 0.25에서 0.10으로 낮추자 미탐 2→1장, 오탐 0장 유지. 화면은 전체 프레임에서 추론한 뒤 원판만 확대.</figcaption>
+</figure>
+<figure>
+<a aria-label="Netron · 변환 후 무엇을 대조할까 · 화면 확대" href="../../images/snatch-netron-review.webp" rel="noreferrer" target="_blank"><img alt="Netron에서 캡처한 원판 검출 그래프의 입력 노드와 그래프 속성. float32 입력 1×3×640×384, 출력 1×5×5040" height="567" loading="lazy" src="../../images/snatch-netron-review.webp" width="1094"/></a>
+<figcaption><strong>Netron · 변환 후 무엇을 대조할까</strong>원판 ONNX의 입력 images와 출력 output0 형태를 확인. 같은 687프레임을 PyTorch와 ONNX Runtime에서 실행해 후보 3,220쌍의 좌표를 대조한 결과, 최대 차이 0.001221px.</figcaption>
+</figure>
+</div>
+<p class="evidence-note">각 화면을 누르면 원본 크기로 열립니다.</p>
+</section>
+</article>
+<article class="project" id="xray"><div class="project-copy"><span class="project-index">개인 해커톤 · 2026.06–07</span><h3>흉부 X-ray 분류에서 촬영 여백을 잘라낼 것인가</h3><p class="role"><strong>직접 구현</strong> · PyTorch 모델 학습, 전처리 비교, Grad-CAM 시각화</p></div>
+<figure class="project-visual"><img alt="두 흉부 X-ray의 원본, Grad-CAM 열지도와 중첩 영상. 영상 가장자리에도 반응이 보이는 예시." loading="lazy" src="xray-gradcam.png"><figcaption class="evidence-note">모델이 분류할 때 반응한 영역. 두 장면 모두 폐 바깥까지 반응이 나타났습니다.</figcaption></img></figure>
+<div class="paar">
+<div class="step"><h4>Problem<span>문제</span></h4><p>학습 영상 5,216장에서 촬영 여백과 밝기가 달랐습니다. 정상·폐렴 분류에 배경이 단서로 쓰이는지 점검했습니다.</p></div>
+<div class="step"><h4>Analyze<span>분석</span></h4><p>여백을 줄이면 분류에 도움이 되는지 알아보기 위해 원본 구도를 기준으로 두 종류의 크롭을 비교했습니다.</p></div>
+<div class="step"><h4>Action<span>실행</span></h4><p>완만하게 자르는 방법과 테두리를 제거하는 방법을 비교했습니다. 두 실험 모두 공개 점수가 떨어져 원본 구도를 살리고 약한 대비 보정을 적용했습니다.</p></div>
+<div class="step"><h4>Result<span>결과</span></h4><p>단순 CNN의 공개 리더보드 정확도는 0.8734였습니다. ResNet18 미세조정과 여러 개선을 결합한 최종 제출은 <mark>0.9423</mark>이었습니다.</p></div>
+<div class="step"><h4>Learn<span>배운 점</span></h4><p>최종 모델에 Grad-CAM을 겹쳐 보니 흉곽 바깥에도 반응한 장면이 있었습니다. 배경에 의존했는지는 이 그림만으로 판정할 수 없어 후속 검증 과제로 남겼습니다.</p></div>
+</div></article>
+</div></section><section aria-labelledby="about-title" class="shell" id="about">
+<header class="section-head">
+<div>
+<span class="section-kicker">About</span>
+<h2 id="about-title">서비스 개선 경험</h2>
+</div>
+</header>
+<div class="career-link">
+<article class="career-card">
+<strong>엘림인베스코 · 해밀리헬스 AI 엔지니어 인턴</strong>
+<p>챗봇에 다른 제품을 물었는데도 직전 제품의 추천 카드가 남는 오류를 재현했습니다. 후속 질문에는 사용자가 마지막으로 선택한 제품의 식별자를 넘겨 답변과 카드가 같은 제품을 가리키도록 고쳤습니다.</p>
+<p>직접 만든 평가 도구로 여러 개선 전후에 같은 59개 시나리오를 두 계정에서 실행했습니다(전후 각 118건). 답변 기준을 충족한 경우는 39건에서 97건으로 늘었고, 정상 완료·저장된 경우는 117건에서 101건으로 줄었습니다.</p>
+</article>
+</div>
+</section>
+<section aria-labelledby="contact-title" class="shell contact" id="contact">
+<div class="contact-grid">
+<div>
+<span class="section-kicker">Contact</span>
+<h2 id="contact-title">임경수 · AI 엔지니어</h2>
+<p>하스퍼 · 머신비전·AI 소프트웨어 개발자 지원</p>
+</div>
+<div class="contact-list">
+<a href="mailto:su413@naver.com"><span><span aria-hidden="true">✉️</span> su413@naver.com</span></a>
+<a href="https://github.com/scv0413/wl-cv" rel="noreferrer" target="_blank"><span>스내치 영상 분석 · 소스 코드</span></a>
+<a href="https://github.com/scv0413" rel="noreferrer" target="_blank"><span><svg aria-hidden="true" fill="currentColor" height="20" style="vertical-align:middle;margin-right:.35em" viewbox="0 0 24 24" width="20"><path d="M12 .297C5.37.297 0 5.67 0 12.297c0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.043-1.61-4.043-1.61-.546-1.387-1.333-1.756-1.333-1.756-1.09-.745.083-.729.083-.729 1.205.084 1.838 1.237 1.838 1.237 1.07 1.835 2.809 1.305 3.495.998.108-.776.418-1.305.762-1.605-2.665-.305-5.467-1.334-5.467-5.931 0-1.31.469-2.381 1.236-3.221-.124-.303-.536-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.52 11.52 0 0 1 12 6.098c1.02.005 2.045.138 3.003.404 2.291-1.552 3.297-1.23 3.297-1.23.655 1.652.243 2.873.119 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222 0 1.606-.015 2.898-.015 3.293 0 .322.216.694.825.576C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"></path></svg>github.com/scv0413</span></a>
+</div>
+</div>
+</section>
+</main>
+<footer class="shell">임경수 · 하스퍼 컴퓨터 비전 포트폴리오</footer>
+</body>
+</html>
