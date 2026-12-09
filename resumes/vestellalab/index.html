@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,follow">
+<meta name="description" content="임경수의 베스텔라랩 영상AI 연구·개발 포트폴리오. 가림·경계 오탐 분석, 새 선수 판독과 GPU 배포 검수.">
+<title>임경수 · 베스텔라랩 영상AI 연구·개발 포트폴리오</title>
+<style>
+:root{--ink:#102b35;--sub:#3c555d;--line:#cdded9;--mint:#cfeee5;--accent:#0f5f52;--bg:#f4f8f6}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Pretendard","Apple SD Gothic Neo","NanumGothic",sans-serif;word-break:keep-all;overflow-wrap:break-word}a{color:var(--accent);text-underline-offset:.2em}a:focus-visible{outline:3px solid #b14c32;outline-offset:2px}
+header{background:#fbfdfc;border-bottom:1px solid var(--line)}nav,main>section,footer{max-width:1100px;margin:auto}nav{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:14px 28px}nav strong{font-size:1rem}nav span{display:flex;gap:1.35rem}nav a{color:var(--ink);text-decoration:none}
+.sheet{padding:3rem clamp(20px,4vw,46px);background:white;margin-top:20px;border:1px solid var(--line);border-radius:18px}.sheet:first-child{background:linear-gradient(150deg,#f2faf6,#fff 60%)}.eyebrow{color:var(--accent);font-size:.9rem;font-weight:700;margin:0 0 .65rem}.leadgrid{display:grid;grid-template-columns:.95fr 1.05fr;gap:2rem;align-items:center}.sheet h1,.sheet h2,.sheet h3{line-height:1.3;letter-spacing:-.04em}.sheet h1{font-size:clamp(2.15rem,4.6vw,3.15rem);margin:.3rem 0 .8rem}.sheet h2{font-size:clamp(1.65rem,3.3vw,2.38rem);margin:0 0 .6rem}.sheet h3{font-size:1.19rem;margin:1.25rem 0 .35rem}.lead{color:var(--sub);margin:0}.role{font-size:.93rem;color:var(--sub);margin:1rem 0}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem;margin:1.6rem 0}.metrics>div{padding:.9rem 1rem;background:#e8f4ef;border-radius:9px}.metrics strong{display:block;font-size:1.35rem}.metrics span{color:var(--sub);font-size:.92rem}
+figure{margin:0;min-width:0}figure img{display:block;width:100%;background:white;border:1px solid var(--line);border-radius:10px;object-fit:contain}.leadgrid figure img{max-height:320px}figcaption{color:var(--sub);font-size:.9rem;margin:.45rem 0 0}.facts{display:grid;grid-template-columns:1fr 1fr;gap:1.55rem}.pane{padding-top:.65rem;border-top:2px solid var(--ink)}.pane h3{margin:0 0 .4rem}.pane p,.evidence p{margin:.3rem 0}.k{font-size:.83rem;letter-spacing:.025em;color:var(--accent);font-weight:700}.gallery{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;margin:1.35rem 0}.gallery figure img{height:205px}.strip{padding:1rem 1.2rem;border-left:4px solid var(--accent);background:#f0f6f3;margin:1.1rem 0}.strip p{margin:0}.sources{font-size:.93rem;display:flex;flex-wrap:wrap;gap:.6rem 1.2rem;margin:.9rem 0 0}table{border-collapse:collapse;width:100%;font-size:.94rem;margin:1.3rem 0 .45rem;text-align:left}caption{text-align:left;font-weight:bold;margin-bottom:.3rem}th,td{padding:.55rem .65rem;border-bottom:1px solid var(--line)}thead{background:#e7f2ee}tbody th{font-weight:600}p.note{font-size:.88rem;color:var(--sub);margin:.3rem 0 1rem}.net{display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:1.3rem;margin:1.25rem 0}.net img{max-height:205px}.personal{margin-top:1.2rem;padding-top:.75rem;border-top:1px solid var(--line)}footer{padding:1.3rem;color:var(--sub);font-size:.9rem}.printcontact{display:none}
+@media(max-width:700px){nav{padding:14px 16px}nav span{gap:.65rem;font-size:.85rem}.sheet{padding:1.55rem 1.05rem;margin-top:10px;border-radius:6px}.leadgrid,.facts,.gallery,.net{grid-template-columns:1fr;gap:1rem}.metrics{gap:5px}.metrics>div{padding:.55rem}.metrics strong{font-size:1.12rem}.metrics span,figcaption{font-size:.83rem}table{font-size:.84rem}th,td{padding:.4rem .28rem}}
+@page{size:A4;margin:15mm 17mm}
+@media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}html{scroll-behavior:auto}body{font-size:10pt;line-height:1.6;background:#fff}header,footer,.webonly{display:none}main>section.sheet{padding:0;background:white;border:0;border-radius:0;margin:0;max-width:none;break-after:page}main>section.sheet:last-child{break-after:auto}.sheet h1{font-size:26pt}.sheet h2{font-size:21pt}.sheet h3{font-size:13pt}.eyebrow{font-size:10pt}.leadgrid{grid-template-columns:1fr 1fr;gap:5mm}.leadgrid figure img{max-height:66mm}.metrics{margin:6mm 0;gap:3mm}.metrics strong{font-size:14pt}.metrics span,.role,.sources{font-size:9pt}.facts,.gallery{grid-template-columns:1fr 1fr;gap:5mm}.k,figcaption,p.note{font-size:8.8pt}.gallery figure img{height:43mm}.strip{padding:3mm 4mm;margin:4mm 0}.sheet table{font-size:10pt}.net{grid-template-columns:1.12fr .88fr;gap:5mm}.net img{max-height:43mm}.printcontact{display:block;font-size:9pt;color:var(--sub);margin-top:7mm;border-top:1px solid var(--line);padding-top:2mm}a{color:#0c594e}}
+</style>
+</head>
+<body>
+<header><nav aria-label="본문 탐색"><strong>임경수 · AI 엔지니어</strong><span><a href="#overview">프로젝트</a><a href="#tracking">추적 검수</a><a href="#runtime">배포 검수</a></span></nav></header>
+<main>
+<section class="sheet" id="overview">
+<p class="eyebrow">베스텔라랩 · 영상AI 연구·개발 지원 &nbsp; / &nbsp; 임경수</p>
+<div class="leadgrid"><div><h1>가려진 원판을 찾고<br>배경 오탐을 끊는 법</h1>
+<p class="lead">스내치 측면 영상에서 원판을 추적하고 바벨의 구간 평균 수직속도를 계산하는 도구 개발. 검출이 끊긴 프레임을 원본과 대조하고, 추적 규칙 변경 전후를 같은 영상으로 비교.</p>
+<p class="role"><strong>개인 프로젝트 · 2026.09–11</strong><br>입력 검사, 라벨링 도구, YOLO26n 학습, 시간 연결, FastAPI·Docker 배포 검증 직접 구현</p></div>
+<figure><img src="../../images/snatch-motion.webp" width="2300" height="1564" style="height:auto" alt="측면 스내치 동작에 겹쳐 표시한 원판 검출 박스, 중심 궤적과 가까운 관절"><figcaption>주황색 박스는 원판, 초록색 선은 박스 중심의 궤적. 프레임별 좌표와 출처를 CSV로 저장.</figcaption></figure></div>
+<div class="metrics"><div><strong>13 → 5장</strong><span>검증 6명·270장. 보조 모델 적용 전후 동작 중 미탐</span></div><div><strong>34 / 35장</strong><span>새 선수 3명·7편의 수동 판독 프레임에서 원판 정탐</span></div><div><strong>21.9% 단축</strong><span>같은 RTX 3090·합성 영상에서 요청부터 결과 저장까지</span></div></div>
+<h2>학습 전에 확인한 두 가지</h2>
+<div class="facts"><div class="pane"><span class="k">Problem · 입력 품질</span><h3>라벨 번호의 장면이 실제로 읽히는가?</h3><p>원본 14편 모두 MP4였지만 내부 브랜드는 qt 13편·isom 1편, 코덱은 HEVC 10편·H.264 4편. 각 영상의 마지막 라벨 프레임까지 순서대로 디코딩한 뒤 학습 이미지 추출.</p></div>
+<div class="pane"><span class="k">Analyze · 평가 설계</span><h3>같은 선수를 다시 맞히고 있지는 않은가?</h3><p>사람별로 학습·검증을 나누고 직접 그린 원판 박스를 원본에 겹쳐 위치 확인. 새 선수 평가에서는 모델 선택에 쓰지 않은 3명의 7편에서 예측을 숨기고 판독한 35장을 IoU 0.50 이상 기준으로 채점.</p></div></div>
+<div class="strip"><p><strong>지원 직무와의 연결</strong> &nbsp; 베스텔라랩은 기존 CCTV에서 차량과 사람을 인식해 주차 현황을 제공. 가림 때문에 검출이 끊긴 순간과 실제로 객체가 사라진 순간을 구분하고, 운영자가 원본으로 돌아가 볼 수 있도록 검수한 경험을 이 업무에 적용하고 싶습니다.</p></div>
+<div class="sources"><a href="https://github.com/scv0413/wl-cv">분석 코드와 실행 방법</a><a href="https://github.com/scv0413/wl-cv/blob/main/docs/plate_holdout.md">새 선수 프레임별 채점표</a></div>
+<p class="printcontact">임경수 · su413@naver.com &nbsp; / &nbsp; <a href="https://scv0413.github.io/MY/resumes/vestellalab/">웹 포트폴리오 열기</a></p>
+</section>
+<section class="sheet" id="tracking">
+<p class="eyebrow">스내치 영상 분석 &nbsp; / &nbsp; 검출과 시간 연결</p>
+<h2>놓친 원판을 복구한 뒤,<br>잘못 이어진 궤적까지 확인</h2>
+<p class="lead">FiftyOne에서 프레임별 오탐과 미탐을 골라 수동 박스·검출 후보·최종 박스를 구분하고, 규칙을 바꿀 때마다 첫 프레임부터 같은 입력을 재생.</p>
+<div class="gallery">
+<figure><img src="../../images/snatch-input-review.webp" alt="영상별 코덱, 헤더 브랜드와 마지막 라벨 프레임 읽기 결과표"><figcaption><strong>입력 검사.</strong> 헤더 브랜드가 달라도 실제 라벨 프레임을 읽을 수 있는지 영상별로 확인.</figcaption></figure>
+<figure><img src="../../images/snatch-fiftyone-review.webp" alt="FiftyOne에서 겹쳐 본 수동 원판 박스와 저신뢰 모델 후보"><figcaption><strong>실패 원인 판독.</strong> 수동 박스와 IoU 0.908로 겹쳤지만 신뢰도는 0.141. 위치가 맞는 저신뢰 후보의 존재를 확인.</figcaption></figure></div>
+<div class="facts"><div class="pane"><span class="k">Action · 가림 복구</span><h3>두 모델을 따로 추적한 이유</h3><p>직접 검출 뒤 최대 2프레임까지 예상 궤적 주변의 저신뢰 후보를 연결. 각 모델은 자기 검출 이력을 쌓고 주 모델 좌표가 비었을 때만 CutMix로 학습한 보조 모델 결과 채택. 보조 모델이 단독으로 놓친 기존 정탐 보존.</p></div>
+<div class="pane"><span class="k">Action · 배경 오탐</span><h3>납작한 박스는 모두 제외해도 될까?</h3><p>원판 없는 영상에서 천장 가장자리를 잘못 추적. 화면 경계 1px 이내이고 가로가 세로의 3배 이상인 후보를 모두 빼자 실제 잘린 원판도 두 장 탈락. 새 궤적 시작은 막고 이전 궤적의 예상 위치 안에서만 허용.</p></div></div>
+<table><caption>Result · 동일 검출 후보로 8편·863프레임 순서대로 재생</caption><thead><tr><th scope="col">채점 항목</th><th scope="col">필터 끔</th><th scope="col">일괄 제외</th><th scope="col">궤적 예외 적용</th></tr></thead><tbody>
+<tr><th scope="row">동작 중 원판 정탐 / 270장</th><td>265</td><td>265</td><td>265</td></tr>
+<tr><th scope="row">원판 없는 한 영상의 오탐 / 94장</th><td>84</td><td>0</td><td>0</td></tr>
+<tr><th scope="row">이 영상의 최장 연속 오탐</th><td>42프레임</td><td>0</td><td>0</td></tr>
+<tr><th scope="row">잘린 원판 두 장의 IoU</th><td>0.777 / 0.697</td><td>0 / 0.486</td><td>0.777 / 0.697</td></tr></tbody></table>
+<p class="note">세 조건 모두 주·보조 모델과 신뢰도·시간 연결 설정 고정. 94장은 규칙을 설계할 때 본 배경. 별도 가림 비교에서 복구한 8장도 모두 한 시도의 결과.</p>
+<div class="strip"><p><strong>Learn.</strong> 필터를 바꿔도 전체 정탐은 265장으로 같았지만, 잘린 원판 두 장의 결과는 달랐습니다. 규칙을 채택할 때 전체 집계와 그 규칙 때문에 선택이 바뀐 프레임을 함께 확인했습니다.</p></div>
+<div class="sources"><a href="https://github.com/scv0413/wl-cv/blob/main/docs/plate_cutmix_fallback.md">가림 복구 비교</a><a href="https://github.com/scv0413/wl-cv/blob/main/docs/plate_edge_continuity.md">경계 필터 세 조건</a></div>
+</section>
+<section class="sheet" id="runtime">
+<p class="eyebrow">스내치 영상 분석 &nbsp; / &nbsp; API와 GPU 배포</p>
+<h2>모델을 변환한 뒤에도<br>같은 결과가 저장되는가?</h2>
+<p class="lead">FastAPI에 측면 MP4를 보내면 원판과 관절을 겹친 영상, 프레임별 검출·미탐·좌표 CSV와 구간 수치가 저장되는 경로 구현. 사용자가 시점을 수정하면 같은 궤적으로 평균 수직속도 재계산.</p>
+<div class="net"><div><span class="k">Analyze · 구조와 출력 대조</span><h3>어디에서 수치가 달라졌는지 추적</h3><p>Netron에서 ONNX 입출력 구조를 확인하고 같은 687프레임을 PyTorch와 ONNX Runtime에서 실행. 원판 후보 3,220쌍의 좌표 최대 차이 0.001221px. 실제 검증 6명의 동작 중 270장에서 PyTorch FP32와 TensorRT FP16 모두 정탐 265장·미탐 5장·오탐 0장.</p></div>
+<figure><img src="../../images/snatch-netron-review.webp" alt="Netron으로 연 원판 검출 ONNX의 입력 노드와 출력 형태"><figcaption>그래프에서 입출력 형태 확인 후, 좌표 오차는 런타임 출력으로 별도 계산.</figcaption></figure></div>
+<div class="pane"><span class="k">Action · 실행 경로</span><h3>GPU에서 최종 결과에 쓰이지 않는 모델 호출 제거</h3><p>기본 원판·CutMix 보조·자세 모델은 유지. 같은 RTX 3090과 FastAPI 서버에서 합성 MP4 한 편(24프레임)을 동일하게 전송. 각 조건 10회 예열 후 순서를 번갈아 100쌍 측정.</p></div>
+<table><caption>Result · HTTP 요청 시작부터 오버레이·CSV 저장 및 응답 수신까지</caption><thead><tr><th scope="col">측정 항목</th><th scope="col">추가 모델 호출</th><th scope="col">호출 제거</th></tr></thead><tbody>
+<tr><th scope="row">평균 소요 시간</th><td>1.268초</td><td>0.990초</td></tr><tr><th scope="row">95백분위 소요 시간</th><td>1.314초</td><td>1.041초</td></tr><tr><th scope="row">출력 파일 비교</th><td colspan="2">100쌍 모두 오버레이·CSV 바이트 일치</td></tr></tbody></table>
+<p class="note">GPU 컨테이너 시제품의 단일 요청 시험. 파일 다운로드와 서버 기동은 측정 범위 밖. 실제 선수 영상의 검출 품질은 별도 수동 정답으로 검수.</p>
+<div class="strip"><p><strong>Learn.</strong> 새 선수 표본에서 남은 미탐 한 장은 원판 후보가 있었는데도 수행자 선택이 보류된 경우였습니다. 현장 카메라에 적용할 때도 검출 후보와 최종 상태를 따로 기록해, 같은 영상을 다시 돌리며 어느 단계부터 고칠지 판단하고 싶습니다.</p></div>
+<div class="personal"><strong>서비스 오류를 인계한 경험 · 해밀리헬스 AI 인턴</strong><p>제품을 바꿔 물어도 이전 추천 카드가 남는 오류를 재현하고 후속 질문에 선택한 제품 식별자를 전달하도록 수정. 여러 개선 전후를 같은 118건으로 비교해 답변 기준 충족 39→97건, 정상 완료·저장 117→101건을 각각 보고. 재현 질문과 점검 절차를 후임자에게 인계.</p></div>
+<div class="sources"><a href="https://github.com/scv0413/wl-cv/blob/main/docs/gpu_fastapi.md">GPU 요청·저장 실측</a><a href="https://github.com/scv0413/wl-cv/blob/main/docs/plate_aux_precision.md">실사 FP16 비교 근거</a><a href="mailto:su413@naver.com">임경수 · su413@naver.com</a></div>
+</section></main><footer>임경수 · 베스텔라랩 영상AI 연구·개발 포트폴리오</footer>
+</body></html>
