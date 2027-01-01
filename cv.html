@@ -116,16 +116,17 @@ permalink: /cv/
               </div>
             {% else %}
               <h3>유전체 변이로 26개 암종 분류</h3>
-              <p class="role"><strong>개인 담당</strong> · 변이 파싱, 암종별 점수 설계와 교차검증</p>
+              <p class="role"><strong>개인 담당</strong> · 변이 파싱, 정확 변이별 점수 설계와 교차검증</p>
               <div class="paar" aria-label="암종 분류 PAARL 정리">
                 <div class="step"><h4>Problem<span lang="ko">문제</span></h4><p>4,384개 유전자 대부분이 변이 없음으로 기록된 희소 데이터. 드문 변이 피처를 제거하자 내부 점수 하락.</p></div>
                 <div class="step"><h4>Analyze<span lang="ko">분석</span></h4><p>드문 변이를 그대로 쓰면 소수 환자의 결과가 과대평가될 수 있어, 전체 발생률 쪽으로 보정하는 경험적 베이즈 선택.</p></div>
-                <div class="step"><h4>Action<span lang="ko">실행</span></h4><p>각 환자의 정답을 제외하고 경험적 베이즈로 변이 빈도를 보정해 <mark>암종별 점수 26개</mark>를 설계하고 교차검증.</p></div>
+                <div class="step"><h4>Action<span lang="ko">실행</span></h4><p>팀원이 만든 유전자·변이 유형별 점수에 더해, 각 환자의 정답을 제외하고 보정한 <mark>정확 변이별 암종 점수 26개</mark>를 설계하고 교차검증.</p></div>
                 <div class="step"><h4>Result<span lang="ko">결과</span></h4><div>
                   <div class="metric">{{ metrics[1] | split: '</div>' | first }}</div>
                   <p>팀에서 로지스틱 회귀와 LightGBM을 결합한 최종 모델의 공개 리더보드 점수.</p>
+                  <p>개인 실험에서는 같은 교차검증 조건에서 점수 26개를 추가하자 내부 Macro F1이 0.5473에서 0.5684로 상승.</p>
                 </div></div>
-                <div class="step"><h4>Learn<span lang="ko">배운 점</span></h4><p>환자 본인의 정답이 입력에 섞이는 일을 막기 위해 팀원이 구현한 누수 검사를 통과한 모델만 제출.</p></div>
+                <div class="step"><h4>Learn<span lang="ko">배운 점</span></h4><p>정답으로 만든 점수는 환자 본인의 정답을 빼고 계산해야 내부 검증 결과를 믿을 수 있음을 학습.</p></div>
               </div>
             {% endif %}
             <div class="project-links">{{ links }}</div>
