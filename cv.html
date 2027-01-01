@@ -1,0 +1,136 @@
+---
+layout: none
+permalink: /cv/
+---
+{% comment %}
+  전체 포트폴리오에서 대표 지표와 두 영상 프로젝트는 그대로 가져온다.
+  나머지는 인턴·암종 분류의 역할과 판단만 요약하고 성과와 링크는 원문을 공유한다.
+{% endcomment %}
+{% capture shared %}{% include_relative index.html %}{% endcapture %}
+{% assign head = shared | split: '<!-- intro:start -->' | first %}
+{% assign content = shared | split: '<!-- intro:end -->' | last %}
+{% assign proof = content | split: '<section class="shell" id="about"' | first %}
+{% assign project_tag = '<article class="project" id="' %}
+{% assign projects = content | split: project_tag %}
+{% assign contact_tag = '<section class="shell contact"' %}
+{% assign contact = content | split: contact_tag | last %}
+{% comment %}스내치 대표 이미지는 확대 링크와 함께 첫 화면에서 한 번만 표시한다.{% endcomment %}
+{% assign figure_tag = '<figure class="project-visual">' %}
+{% assign snatch = content | split: '<article class="project" id="snatch">' | last | split: '</article>' | first %}
+{% assign figures = snatch | split: figure_tag %}
+{% assign motion = figures[1] | split: '</figure>' | first | prepend: figure_tag | append: '</figure>' %}
+
+{% capture cv_style %}
+    .cv-hero h1, .support-grid .role, .support-grid .step p { word-break: keep-all; overflow-wrap: anywhere; }
+    #about { scroll-margin-top: 100px; }
+    .support-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(2rem, 4vw, 4rem); }
+    .support-grid h3 { font-size: clamp(1.35rem, 2vw, 1.65rem); }
+    .support-grid .paar { margin-top: 1rem; }
+    .support-grid .step { grid-template-columns: 5.3rem minmax(0, 1fr); gap: 1rem; padding-block: .75rem; }
+    .support-grid .step p { font-size: 1rem; line-height: 1.65; }
+    .support-grid .step h4 { font-size: .94rem; }
+    .support-grid .step > div { min-width: 0; }
+    .support-grid .metric + p { margin-top: .4rem; }
+    .support-grid .metric { padding: 0; border: 0; background: none; }
+    .support-grid .metric strong { font-size: 1.12rem; }
+    .support-grid .metric span { font-size: .95rem; color: var(--ink-2); }
+    #projects .projects { padding-bottom: 0; }
+    @media (max-width: 960px) {
+      .support-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 520px) {
+      .support-grid .step { grid-template-columns: 1fr; gap: .35rem; }
+      .cv-hero h1 { font-size: clamp(1.6rem, 8vw, 2.5rem); }
+      .cv-hero .eyebrow { font-size: .71rem; }
+      .cv-hero .eyebrow::before { width: 1.5rem; }
+      .cv-hero .hero-actions { gap: .5rem; margin-top: 1.4rem; }
+      .cv-hero .button { padding-inline: .75rem; font-size: .87rem; }
+      .cv-hero .button:last-child { background: none; border-color: transparent; padding-inline: 0; text-decoration: underline; text-underline-offset: .25em; }
+    }
+  </style>
+{% endcapture %}
+{{ head | replace: '임경수 · AI 엔지니어 포트폴리오', '임경수 · 컴퓨터 비전·딥러닝 포트폴리오' | replace: '</style>', cv_style }}
+    <section class="shell hero cv-hero" id="top" aria-labelledby="hero-title">
+      <div id="about">
+        <p class="eyebrow">Computer Vision · Deep Learning</p>
+        <h1 id="hero-title">원판을 추적해<br><span class="accent">구간별 속도를 비교했습니다</span></h1>
+        <p class="hero-copy">스내치 영상에 원판 박스를 직접 그려 YOLO26n을 학습시켰습니다. 가려진 원판은 보조 모델로 찾고, 천장을 잘못 추적한 장면은 이전 궤적과 비교해 걸러냈습니다. ONNX 변환 전후의 좌표를 대조하고 TensorRT 환경에서 분석 요청부터 결과 저장까지 걸린 시간을 쟀습니다.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="#snatch">원판 검출·추적 ↓</a>
+          <a class="button" href="#xray">흉부 X-ray 분류 ↓</a>
+          <a class="button" href="#experience">인턴·팀 프로젝트 ↓</a>
+        </div>
+      </div>
+      {{ motion | replace: '"images/', '"../images/' | remove: ' loading="lazy"' }}
+    </section>
+    {{ proof }}
+    <section class="shell" id="projects" aria-labelledby="projects-title">
+      <header class="section-head">
+        <div>
+          <span class="section-kicker">Computer Vision</span>
+          <h2 id="projects-title">영상 분석과 이미지 분류</h2>
+        </div>
+        <p>근대5종 대표팀에서 선수들과 훈련 영상을 돌려 보며 동작의 차이를 수치로 설명하고 싶었습니다. 스내치에서는 원판을 놓친 장면을 수동 박스와 대조했고, 흉부 X-ray에서는 촬영 여백을 줄이면 정상과 폐렴을 더 잘 구분하는지 실험했습니다.</p>
+      </header>
+      <div class="projects">
+        {% for part in projects offset:1 %}
+          {% assign id = part | split: '"' | first %}
+          {% if id == 'snatch' or id == 'xray' %}
+            {% assign article = part | split: '</article>' | first %}
+            {% if id == 'snatch' %}{% assign article = article | remove_first: motion %}{% endif %}
+            {{ article | prepend: project_tag | append: '</article>' | replace: '"images/', '"../images/' }}
+          {% endif %}
+        {% endfor %}
+      </div>
+    </section>
+
+    <section class="shell" id="experience" aria-labelledby="experience-title">
+      <header class="section-head">
+        <div>
+          <span class="section-kicker">Engineering &amp; Data</span>
+          <h2 id="experience-title">인턴·팀 프로젝트</h2>
+        </div>
+      </header>
+      <div class="projects support-grid">
+        {% for part in projects offset:1 %}
+          {% assign id = part | split: '"' | first %}
+          {% unless id == 'hemily' or id == 'cancer' %}{% continue %}{% endunless %}
+          {% assign article = part | split: '</article>' | first %}
+          {% assign period = article | split: '<span class="project-index">' | last | split: '</span>' | first %}
+          {% assign metrics = article | split: '<div class="metric">' %}
+          {% assign links = article | split: '<div class="project-links">' | last | split: '</div>' | first %}
+          <article class="project" id="{{ id }}">
+            <span class="project-index">{{ period }}</span>
+            {% if id == 'hemily' %}
+              <h3>해밀리헬스 챗봇 응답 개선</h3>
+              <p class="role"><strong>AI 엔지니어 인턴</strong> · 답변 경로 수정과 평가 도구 구현</p>
+              <div class="paar" aria-label="해밀리헬스 PAARL 정리">
+                <div class="step"><h4>Problem<span lang="ko">문제</span></h4><p>제품명과 질문이 명확해도 답변이 늦고, 일부 답변에서 출처 누락.</p></div>
+                <div class="step"><h4>Analyze<span lang="ko">분석</span></h4><p>Langfuse로 호출 내역을 추적해 단순 조회에도 질문 재작성·분류·임베딩이 실행되는 점 확인.</p></div>
+                <div class="step"><h4>Action<span lang="ko">실행</span></h4><p>제품과 항목이 명확하면 등록 원문을 직접 조회하고, 설명이나 추천이 필요한 질문에는 검색을 거쳐 답변하도록 분리.</p></div>
+                <div class="step"><h4>Result<span lang="ko">결과</span></h4><div>
+                  <div class="metric">{{ metrics[1] | split: '</div>' | first }}</div>
+                  <p>두 계정으로 같은 질문을 실행해 답변 경로 등 여러 기능의 개선 전후를 비교.</p>
+                </div></div>
+                <div class="step"><h4>Learn<span lang="ko">배운 점</span></h4><p>답변 기준 충족은 늘었지만 저장 완료는 줄어 두 지표를 분리. 응답 시간은 전후 모두 정상 완료한 건만 비교.</p></div>
+              </div>
+            {% else %}
+              <h3>유전체 변이로 26개 암종 분류</h3>
+              <p class="role"><strong>개인 담당</strong> · 변이 파싱, 암종별 점수 설계와 교차검증</p>
+              <div class="paar" aria-label="암종 분류 PAARL 정리">
+                <div class="step"><h4>Problem<span lang="ko">문제</span></h4><p>드문 변이를 모두 제외하면 암종을 구별할 단서도 사라질 수 있음.</p></div>
+                <div class="step"><h4>Analyze<span lang="ko">분석</span></h4><p>소수 환자에게만 나타난 변이를 특정 암종의 강한 특징으로 오인할 가능성 검토.</p></div>
+                <div class="step"><h4>Action<span lang="ko">실행</span></h4><p>각 환자의 정답을 제외하고 경험적 베이즈로 변이 빈도를 보정해 <mark>암종별 점수 26개</mark>를 설계하고 교차검증.</p></div>
+                <div class="step"><h4>Result<span lang="ko">결과</span></h4><div>
+                  <div class="metric">{{ metrics[1] | split: '</div>' | first }}</div>
+                  <p>팀에서 로지스틱 회귀와 LightGBM을 결합한 최종 모델의 공개 리더보드 점수.</p>
+                </div></div>
+                <div class="step"><h4>Learn<span lang="ko">배운 점</span></h4><p>환자 본인의 정답이 입력에 섞이는 일을 막기 위해 팀원이 구현한 누수 검사를 통과한 모델만 제출.</p></div>
+              </div>
+            {% endif %}
+            <div class="project-links">{{ links }}</div>
+          </article>
+        {% endfor %}
+      </div>
+    </section>
+    {{ contact | prepend: contact_tag }}
