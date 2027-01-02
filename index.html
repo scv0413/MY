@@ -512,7 +512,7 @@
           <div class="paar" aria-label="암종 분류 PAARL 정리">
             <div class="step"><h4>Problem<span lang="ko">문제</span></h4><p>대부분 WT인 4,384개 유전자로 <mark>26개 불균형 암종</mark> 분류 필요. 희귀 변이를 강하게 반영하면 과적합, 제거하면 암종 구분 신호 손실 위험</p></div>
             <div class="step"><h4>Analyze<span lang="ko">분석</span></h4><p>유전자와 변이 유형이 같으면 세부 변이가 달라도 같은 항목으로 집계돼 개별 변이의 차이를 반영하기 어려움. 세부 변이까지 나누면 소수 환자에게만 나타난 변이가 과대평가될 수 있음. 점수를 만들 때 <mark>해당 표본의 정답이 점수에 섞이는 문제</mark>도 함께 검토.</p></div>
-            <div class="step"><h4>Action<span lang="ko">실행</span></h4><p>팀원이 먼저 시도했다 제외한 정확 변이별 암종 점수 26개를, <mark>드문 변이까지 포함해 다시 구현하고 교차검증</mark>. 희귀 변이의 발생률은 경험적 베이즈로 보정하고, 각 표본의 점수 계산에서 해당 표본의 정답을 제외. 팀은 혼동하기 쉬운 암종을 LightGBM으로 보정하고 세 시드의 예측을 평균해 제출. 테스트 데이터는 변환과 예측에만 사용.</p></div>
+            <div class="step"><h4>Action<span lang="ko">실행</span></h4><p>팀원이 먼저 구현한 정확 변이별 암종 점수 26개를 <mark>드문 변이까지 포함해 다시 구현하고 교차검증</mark>. 희귀 변이의 발생률은 경험적 베이즈로 보정하고, 각 표본의 점수 계산에서 해당 표본의 정답을 제외. 팀은 혼동하기 쉬운 암종을 LightGBM으로 보정하고 세 시드의 예측을 평균해 제출. 테스트 데이터는 변환과 예측에만 사용.</p></div>
             <div class="step"><h4>Result<span lang="ko">결과</span></h4><div><p><strong>개인 실험</strong> · 같은 교차검증 조건에서 정확 변이별 점수 26개를 추가하자 내부 Macro F1이 <mark>0.5473에서 0.5684로 상승</mark>. 세 시드의 15개 폴드에서 모두 개선.</p><p><strong>팀 성과</strong> · 최종 앙상블이 공개 리더보드 Macro F1 <mark>0.5086</mark>으로 부트캠프 해커톤 <mark>1위</mark>. 제출 생성 기록에서 예측 2,546행 확인.</p></div></div>
             <div class="step"><h4>Learn<span lang="ko">배운 점</span></h4><p>증거 점수의 이득을 신뢰하려면 <mark>파싱부터 교차적합 · 누수 감사까지 함께 검증</mark>해야 함을 학습. 평가 피드백에 따라 결합 가중치 · 혼동쌍 선택의 OOF 근거 보강을 후속 과제로 선정</p></div>
           </div>
