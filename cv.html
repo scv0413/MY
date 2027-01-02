@@ -23,6 +23,7 @@ permalink: /cv/
 {% capture cv_style %}
     .cv-hero h1, .support-grid .role, .support-grid .step p { word-break: keep-all; overflow-wrap: anywhere; }
     #about { scroll-margin-top: 100px; }
+    .support-grid .step p + .metric { margin-top: .75rem; }
     .support-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(2rem, 4vw, 4rem); }
     .support-grid h3 { font-size: clamp(1.35rem, 2vw, 1.65rem); }
     .support-grid .paar { margin-top: 1rem; }
@@ -107,10 +108,11 @@ permalink: /cv/
               <div class="paar" aria-label="해밀리헬스 PAARL 정리">
                 <div class="step"><h4>Problem<span lang="ko">문제</span></h4><p>제품명과 질문이 명확해도 답변이 늦고, 일부 답변에서 출처 누락.</p></div>
                 <div class="step"><h4>Analyze<span lang="ko">분석</span></h4><p>Langfuse로 호출 내역을 추적해 단순 조회에도 질문 재작성·분류·임베딩이 실행되는 점 확인.</p></div>
-                <div class="step"><h4>Action<span lang="ko">실행</span></h4><p>제품과 항목이 명확하면 등록 원문을 직접 조회하고, 설명이나 추천이 필요한 질문에는 검색을 거쳐 답변하도록 분리.</p></div>
+                <div class="step"><h4>Action<span lang="ko">실행</span></h4><p>제품과 항목이 명확하면 등록 원문을 직접 조회하고, 설명이나 추천이 필요한 질문에는 검색을 거쳐 답변하도록 분리. 제품 카드와 출처를 답변에 연결.</p></div>
                 <div class="step"><h4>Result<span lang="ko">결과</span></h4><div>
-                  <div class="metric">{{ metrics[1] | split: '</div>' | first }}</div>
-                  <p>두 계정으로 같은 질문을 실행해 답변 경로 등 여러 기능의 개선 전후를 비교.</p>
+                  <p>같은 단순 조회를 두 계정으로 실행해 답변·카드·출처를 유지하고 준비 단계 모델 호출 <mark>3회 → 0회</mark>.</p>
+                  <div class="metric">{{ metrics[2] | split: '</div>' | first }}</div>
+                  <p>직접 조회를 포함한 여러 개선의 전후 비교. 양쪽 모두 정상 완료한 100쌍 기준. 핵심 제품 조회의 카드·출처 표시는 8/10 → 10/10.</p>
                 </div></div>
                 <div class="step"><h4>Learn<span lang="ko">배운 점</span></h4><p>답변 기준 충족은 39건에서 97건으로 늘었지만 정상 완료·저장은 117건에서 101건으로 줄어 따로 평가. 응답 시간은 전후 모두 정상 완료한 건만 비교.</p></div>
               </div>
@@ -120,11 +122,11 @@ permalink: /cv/
               <div class="paar" aria-label="암종 분류 PAARL 정리">
                 <div class="step"><h4>Problem<span lang="ko">문제</span></h4><p>4,384개 유전자 대부분이 변이 없음으로 기록된 희소 데이터. 드문 변이 피처를 제거하자 내부 점수 하락.</p></div>
                 <div class="step"><h4>Analyze<span lang="ko">분석</span></h4><p>드문 변이를 그대로 쓰면 소수 환자의 결과가 과대평가될 수 있어, 전체 발생률 쪽으로 보정하는 경험적 베이즈 선택.</p></div>
-                <div class="step"><h4>Action<span lang="ko">실행</span></h4><p>팀원이 먼저 시도했다 제외한 <mark>정확 변이별 암종 점수 26개</mark>를, 드문 변이까지 포함해 경험적 베이즈로 보정하고 다시 구현해 교차검증.</p></div>
+                <div class="step"><h4>Action<span lang="ko">실행</span></h4><p>팀원이 먼저 시도했다 제외한 <mark>정확 변이별 암종 점수 26개</mark>를, 드문 변이까지 포함해 경험적 베이즈로 보정하고 다시 구현해 교차검증. 각 환자의 점수는 본인의 정답을 빼고 계산.</p></div>
                 <div class="step"><h4>Result<span lang="ko">결과</span></h4><div>
+                  <p>개인 실험에서는 같은 교차검증 조건에서 점수 26개를 추가하자 내부 Macro F1이 <mark>0.5473에서 0.5684로 상승</mark>.</p>
                   <div class="metric">{{ metrics[1] | split: '</div>' | first }}</div>
                   <p>팀에서 로지스틱 회귀와 LightGBM을 결합한 최종 모델의 공개 리더보드 점수.</p>
-                  <p>개인 실험에서는 같은 교차검증 조건에서 점수 26개를 추가하자 내부 Macro F1이 0.5473에서 0.5684로 상승.</p>
                 </div></div>
                 <div class="step"><h4>Learn<span lang="ko">배운 점</span></h4><p>정답으로 만든 점수는 환자 본인의 정답을 빼고 계산해야 내부 검증 결과를 믿을 수 있음을 학습.</p></div>
               </div>
