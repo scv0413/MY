@@ -484,11 +484,11 @@
           </div>
           <p class="evidence-note">같은 20문항을 8개 조건에서 각 3회씩 검색해 총 480회 측정. 검색 시간은 답변 생성 시간을 제외한 중앙값(P50)과 95백분위수(P95)로 비교.</p>
           <div class="paar" aria-label="RxVita PAARL 정리">
-            <div class="step"><h4>Problem<span lang="ko">문제</span></h4><p>초기 규칙 기반 의도 분류의 다양한 질문 대응 한계. 대상명 · 별칭 · 조합 불일치로 근거 누락, 긴 청크에서 <mark>다른 조합의 설명이 답변에 섞이는 문제</mark> 발생</p></div>
-            <div class="step"><h4>Analyze<span lang="ko">분석</span></h4><p>규칙만으로 표현 변화 대응이 어렵고, 곧바로 LLM에 넘기면 토큰 비용 · 지연 부담 우려. <mark>로컬 의미 분류를 중간 단계로 검토</mark>하고 대상 · 섹션 · 조합 검증 필요성 확인. 검색은 고정 20문항으로 Dense · Hybrid 비교</p></div>
-            <div class="step"><h4>Action<span lang="ko">실행</span></h4><p><mark>규칙 → Local Semantic Router → 조건부 LLM</mark> 직렬 구성. 대상 · 세션 문맥 휴리스틱과 의미 점수 · margin을 조합해 불명확한 질문만 다음 단계로 전달. Dense · Qdrant 필터/폴백 · 6개 Chain에 <mark>pair · 근거 ID 검증 후 SSE 전달</mark> 및 LangSmith 추적 연결</p></div>
-            <div class="step"><h4>Result<span lang="ko">결과</span></h4><p>20문항 중 상위 5개 검색 결과에 정답이 포함된 문항은 Hybrid 16개(80%), Dense <mark>17개(85%)</mark>로 Hybrid의 이점이 확인되지 않음. 검색 시간 중앙값(P50)도 Hybrid 511.24ms, Dense 70.47ms로 차이가 커 <mark>기존 Dense 유지</mark>.</p></div>
-            <div class="step"><h4>Learn<span lang="ko">배운 점</span></h4><p>규칙의 속도 · 의미 분류의 표현 대응 · LLM의 해석 범위를 조합하며 <mark>정확도 · 토큰 비용 · 지연 · 운영 복잡도의 트레이드오프</mark> 학습. 복잡한 검색이 항상 유리하지 않음을 확인하고, 프롬프트 수정 전 실패 단계부터 점검. 라우팅의 비용 · 지연 절감률은 별도 미측정</p></div>
+            <div class="step"><h4>Problem<span lang="ko">문제</span></h4><p>초기 규칙 기반 의도 분류의 다양한 질문 대응 한계. 대상명 · 별칭 · 조합 불일치로 근거 누락, 칼슘–철분 질문에 아연–철분 연구가 근거로 선택되는 등 <mark>다른 조합의 문서가 섞이는 문제</mark> 확인</p></div>
+            <div class="step"><h4>Analyze<span lang="ko">분석</span></h4><p>규칙만으로 표현 변화 대응이 어렵고, 곧바로 LLM에 넘기면 토큰 비용 · 지연 부담 우려. <mark>로컬 의미 분류를 중간 단계로 검토</mark>. 일부 청크에 조합 정보가 잘못 연결됐고, <mark>Hybrid 검색이 관련성이 낮은 후보까지 채택</mark>한 것을 확인. 검색 방식은 고정 20문항으로 Dense · Hybrid 비교</p></div>
+            <div class="step"><h4>Action<span lang="ko">실행</span></h4><p><mark>규칙 → Local Semantic Router → 조건부 LLM</mark> 직렬 구성. 대상 · 세션 문맥 휴리스틱과 의미 점수 · margin을 조합해 불명확한 질문만 다음 단계로 전달. Qdrant 검색에서 <mark>Dense 유사도와 조합 일치를 통과한 문서만 채택</mark>. 이후 답변의 근거 ID가 질문한 조합과 다르면 거부하는 검증을 추가하고 SSE 전달 · LangSmith 추적 연결</p></div>
+            <div class="step"><h4>Result<span lang="ko">결과</span></h4><p>Hybrid 실험 14문항을 다시 실행해 다른 조합의 문서 선택 <mark>1건 → 0건</mark>, 근거가 없어야 할 질문에 문서를 붙인 경우 3건 → 0건. 정답 필터 없이 비교한 별도 20문항에서 상위 5개 결과에 정답이 포함된 문항은 Hybrid 16개(80%), Dense <mark>17개(85%)</mark>로 Hybrid의 이점이 확인되지 않음. 검색 시간 중앙값(P50)도 Hybrid 511.24ms, Dense 70.47ms로 차이가 커 <mark>기존 Dense 유지</mark>.</p></div>
+            <div class="step"><h4>Learn<span lang="ko">배운 점</span></h4><p>규칙의 속도 · 의미 분류의 표현 대응 · LLM의 해석 범위를 조합하며 <mark>정확도 · 토큰 비용 · 지연 · 운영 복잡도의 트레이드오프</mark> 학습. 복잡한 검색이 항상 유리하지 않음을 확인하고, 프롬프트 수정 전 실패 단계부터 점검</p></div>
           </div>
         </article>
 
@@ -537,9 +537,9 @@
           <p class="evidence-note">10문항 평가는 처리 경로, 검색 결과 유무, 예상 문서와 핵심어 포함 여부를 각 1점으로 채점. 20문항 평가는 공식 문서의 정답 페이지를 질문별로 직접 지정해 상위 3개 검색 결과에 있는지 확인했으며, 별도의 교차 검수는 진행하지 않음</p>
           <div class="paar" aria-label="도핑 챗봇 PAARL 정리">
             <div class="step"><h4>Problem<span lang="ko">문제</span></h4><p>현장 질문의 표현이 공식 규정의 용어와 달라 근거 조항 탐색에 어려움. 성분 금지 여부도 <mark>경기기간 · 경로 · 용량에 따라 달라</mark> 규정 설명과 공식 약물 조회 구분 필요</p></div>
-            <div class="step"><h4>Analyze<span lang="ko">분석</span></h4><p>질문에 규정 용어를 덧붙이면 검색이 나아지는지 확인하려고 <mark>10개 대표 질문</mark>에 질의 재작성 여부와 검색 개수 3·5개를 조합한 네 설정 비교. 이후 <mark>정답 페이지를 지정한 20문항</mark>으로 추가 평가(2026.09)</p></div>
+            <div class="step"><h4>Analyze<span lang="ko">분석</span></h4><p>질문에 규정 용어를 덧붙이면 검색이 나아지는지 확인하려고 <mark>10개 대표 질문</mark>에 질의 재작성 여부와 검색 개수 3·5개를 조합한 네 설정 비교. 첫 실행 후 분류 규칙과 약물 질문 2개의 검색어를 보완해 다시 비교. 이후 <mark>정답 페이지를 지정한 20문항</mark>으로 추가 평가(2026.09)</p></div>
             <div class="step"><h4>Action<span lang="ko">실행</span></h4><p>문서 전처리 · 조건부 OCR로 출처 보존, 질의에 관련 용어를 덧붙이는 재작성과 상위 3개 검색을 기본값으로 설정. <mark>규정은 RAG · 약물은 KADA Tool</mark>로 분리해 LLM의 임의 허용 판단 제한</p></div>
-            <div class="step"><h4>Result<span lang="ko">결과</span></h4><p>첫 평가는 상위 3개 검색에서 재작성 적용 시 3점 만점에 평균 2.9 → 3.0점으로, 10문항 중 1문항 차이. 상위 5개도 3.0점이지만 문맥이 길어 <mark>상위 3개 채택</mark>. 추가 평가에서 정답 페이지를 찾은 문항은 <mark>원문 15개, 재작성 14개</mark>로 재작성의 이점이 확인되지 않음</p></div>
+            <div class="step"><h4>Result<span lang="ko">결과</span></h4><p>보완 후 재실행에서 재작성 여부에 따른 차이는 10문항 중 1문항. 상위 5개는 점수가 더 오르지 않고 문맥이 길어 <mark>상위 3개 채택</mark>. 추가 평가에서 정답 페이지를 찾은 문항은 <mark>원문 15개, 재작성 14개</mark>로 재작성의 이점이 확인되지 않음</p></div>
             <div class="step"><h4>Learn<span lang="ko">배운 점</span></h4><p>규정 용어가 이미 들어 있는 질문에서는 재작성의 적용 범위를 다시 검토할 필요 확인. 답변 신뢰성은 <mark>공식 조회 · 생성 모델의 책임 분리</mark>로 관리할 필요성 학습</p></div>
           </div>
         </article>
